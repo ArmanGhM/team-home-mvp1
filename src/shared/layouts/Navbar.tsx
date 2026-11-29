@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Menu, Moon, Sun, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { NAV_ITEMS } from '../data/navigation';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useLanguage } from '../hooks/useLanguage';
@@ -22,7 +22,7 @@ function mapSectionToNavKey(section: SectionKey): NavItem['key'] {
 }
 
 export function Navbar() {
-  const { progress, direction: scrollDir, isScrolled, isCompact } = useScrollDirection();
+  const { progress, direction: scrollDir, isScrolled } = useScrollDirection();
   const { isDark, toggleTheme } = useTheme();
   const { language, direction: pageDirection, isRtl, t, toggleLanguage } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,9 +61,9 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-[background,border-color,box-shadow] duration-300',
         isScrolled || mobileOpen
-          ? 'bg-[var(--bg-glass)] backdrop-blur-[20px] border-b border-[#FF6A00]/20 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.7)]'
+          ? 'header-scrolled-glass'
           : 'bg-transparent border-b border-transparent',
       )}
     >
@@ -71,7 +71,7 @@ export function Navbar() {
         <div
           className={cn(
             'flex items-center justify-between gap-4 md:gap-8 transition-[height] duration-300 ease-out',
-            isCompact && !mobileOpen ? 'h-14 md:h-16' : 'h-16 md:h-20',
+            isScrolled && !mobileOpen ? 'h-14 md:h-16' : 'h-16 md:h-20',
           )}
         >
           <a
@@ -94,9 +94,9 @@ export function Navbar() {
                   onClick={(e) => handleAnchorClick(item.sectionId, e)}
                   aria-current={active ? 'location' : undefined}
                   className={cn(
-                    'relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0',
+                    'relative py-1.5 text-sm font-semibold transition-colors duration-200 whitespace-nowrap shrink-0',
                     active
-                      ? 'text-[#FF8A1F] drop-shadow-[0_0_10px_rgba(255,106,0,0.4)]'
+                      ? 'text-gradient-orange drop-shadow-[0_0_12px_rgba(255,106,0,0.45)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
                   )}
                 >
@@ -182,7 +182,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-navigation-drawer"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -228,7 +228,7 @@ export function Navbar() {
                 <ArrowIcon size={16} aria-hidden="true" />
               </Button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

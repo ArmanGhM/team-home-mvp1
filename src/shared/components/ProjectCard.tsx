@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTilt3D } from '../hooks/usePointerEffects';
 import type { Project } from '../types';
@@ -34,7 +34,7 @@ export function ProjectCard({
       onMouseLeave={tilt.onMouseLeave}
       className={cn('h-full', className)}
     >
-      <motion.article
+      <m.article
         whileHover={prefersReduced ? undefined : { y: -6 }}
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
@@ -57,6 +57,7 @@ export function ProjectCard({
             kind={project.visualKind}
             title={project.title}
             imageUrl={project.imageUrl}
+            imageThumbUrl={project.imageThumbUrl}
             imageAlt={project.imageAlt[language]}
             className="h-full w-full"
           />
@@ -123,7 +124,7 @@ export function ProjectCard({
             </button>
           </div>
         </div>
-      </motion.article>
+      </m.article>
     </div>
   );
 }

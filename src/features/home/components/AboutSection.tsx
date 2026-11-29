@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight, Lightbulb, TrendingUp, Users } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
+import sculptureMd from '../../../assets/images/prism4_glass_sculpture_1795910109386-md.webp';
+import sculptureSm from '../../../assets/images/prism4_glass_sculpture_1795910109386-sm.webp';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { scrollToSection } from '../../../shared/utils/scroll';
 import { Button } from '../../../shared/components/Button';
@@ -66,7 +68,7 @@ export function AboutSection() {
       <Container className="relative z-10">
         <Reveal>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* LEFT: Large PRISM4 Geometric Glass Visual Composition */}
+            {/* LEFT/START: Large PRISM4 Geometric Glass Visual Composition */}
             <div className="lg:col-span-6">
               <div className="relative mx-auto max-w-[540px]">
                 {/* Orbital SVG Ring Backdrop */}
@@ -107,9 +109,14 @@ export function AboutSection() {
                 <div className="relative rounded-3xl p-2.5 sm:p-3 glass-surface shadow-[var(--shadow-elevated)]">
                   <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#080808] aspect-[4/3.6]">
                     <img
-                      src="/src/assets/images/prism4_glass_sculpture_1795910109386.jpg"
+                      src={sculptureMd}
+                      srcSet={`${sculptureSm} 420w, ${sculptureMd} 720w`}
+                      sizes="(max-width: 768px) 92vw, 520px"
+                      width={720}
+                      height={720}
                       alt={t.about.sculptureCaptionText}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                     />
@@ -185,7 +192,7 @@ export function AboutSection() {
                 {pillars.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
-                    <motion.div
+                    <m.div
                       key={pillar.title}
                       whileHover={prefersReduced ? undefined : { y: -5 }}
                       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
@@ -205,7 +212,7 @@ export function AboutSection() {
                           {pillar.description}
                         </p>
                       </div>
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTilt3D } from '../hooks/usePointerEffects';
 import type { Member } from '../types';
@@ -32,7 +32,7 @@ export function MemberCard({ member, onInspect, className }: MemberCardProps) {
       onMouseLeave={tilt.onMouseLeave}
       className={cn('h-full', className)}
     >
-      <motion.article
+      <m.article
         whileHover={prefersReduced ? undefined : { y: -8 }}
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-300 hover:border-[#FF6A00]/75 hover:shadow-[0_22px_50px_-18px_rgba(255,106,0,0.42)] shadow-[var(--shadow-card)]"
@@ -42,8 +42,17 @@ export function MemberCard({ member, onInspect, className }: MemberCardProps) {
           {!imgFailed ? (
             <img
               src={member.avatarUrl}
+              srcSet={
+                member.avatarThumbUrl
+                  ? `${member.avatarThumbUrl} 192w, ${member.avatarUrl} 640w`
+                  : undefined
+              }
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 24vw"
+              width={640}
+              height={640}
               alt={avatarAlt}
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
               className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -140,7 +149,7 @@ export function MemberCard({ member, onInspect, className }: MemberCardProps) {
             </span>
           </div>
         </div>
-      </motion.article>
+      </m.article>
     </div>
   );
 }

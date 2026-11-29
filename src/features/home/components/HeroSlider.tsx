@@ -1,6 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { gsap } from 'gsap';
 import type { Swiper as SwiperInstance } from 'swiper';
 import { Autoplay, Keyboard } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -30,39 +29,30 @@ export function HeroSlider({
   const { language, direction, isRtl, t } = useLanguage();
   const swiperRef = useRef<SwiperInstance | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
 
   const activeSlide = slides[activeIndex] ?? slides[0];
   const counter = formatSlideNumber(activeIndex, slides.length);
 
+  // Pause autoplay automatically when Hero Slider scrolls out of viewport
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || !stageRef.current) {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.to('.hero-prism-wireframe', {
-        y: -8,
-        duration: 4.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.1 },
+    );
 
-      gsap.to('.hero-orbit-ring', {
-        rotation: 360,
-        transformOrigin: '50% 50%',
-        duration: 28,
-        repeat: -1,
-        ease: 'none',
-      });
-    }, stageRef);
-
-    return () => ctx.revert();
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -76,12 +66,12 @@ export function HeroSlider({
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion || isPaused) {
+    if (prefersReducedMotion || isPaused || !inView) {
       swiper.autoplay.stop();
     } else {
       swiper.autoplay.start();
     }
-  }, [isPaused]);
+  }, [isPaused, inView]);
 
   const handlePrev = () => {
     swiperRef.current?.slidePrev();
@@ -122,7 +112,7 @@ export function HeroSlider({
       {/* Ambient Orange Halo Behind Stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-12 right-4 h-64 w-64 rounded-full blur-3xl transition-colors duration-300"
+        className="pointer-events-none absolute -top-12 right-4 h-64 w-64 rounded-full transition-colors duration-300"
         style={{
           background: `radial-gradient(circle, ${activeSlide.accentSoft} 0%, transparent 72%)`,
         }}
@@ -130,7 +120,7 @@ export function HeroSlider({
 
       {/* Organic Masked Glass Stage */}
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0C0C0C]/90 via-[#070707]/95 to-[#050505]">
-        {/* Architectural Prism Wireframe & Orbit Trail */}
+        {/* Architectural Prism Wireframe & Orbit Trail (pure GPU CSS motion) */}
         <svg
           aria-hidden="true"
           viewBox="0 0 420 320"
@@ -138,7 +128,7 @@ export function HeroSlider({
           className="pointer-events-none absolute inset-0 z-10 h-full w-full opacity-70"
           preserveAspectRatio="xMidYMid slice"
         >
-          <g className="hero-prism-wireframe">
+          <g className="anim-float-slow">
             <path
               d="M224 22L388 282H60L224 22Z"
               stroke={activeSlide.accentHex}
@@ -154,14 +144,13 @@ export function HeroSlider({
             <circle cx="224" cy="22" r="2.5" fill="#FFB347" fillOpacity="0.9" />
           </g>
           <ellipse
-            className="hero-orbit-ring"
+            className="anim-orbit-slow"
             cx="224"
             cy="168"
             rx="172"
             ry="66"
-            transform="rotate(-12 224 168)"
             stroke="#FF8A1F"
-            strokeOpacity="0.26"
+            strokeOpacity="0.24"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
@@ -191,9 +180,10 @@ export function HeroSlider({
           }}
           className="w-full"
         >
-          {slides.map((slide) => {
+          {slides.map((slide, slideIdx) => {
             const member =
               members.find((m) => m.id === slide.memberId) ?? members[0];
+            const isHeroLcp = slideIdx === 0;
             return (
               <SwiperSlide key={slide.id}>
                 <div className="relative grid grid-cols-1 sm:grid-cols-12 items-stretch">
@@ -205,8 +195,18 @@ export function HeroSlider({
                     />
                     <img
                       src={member.avatarUrl}
+                      srcSet={
+                        member.avatarThumbUrl
+                          ? `${member.avatarThumbUrl} 192w, ${member.avatarUrl} 640w`
+                          : undefined
+                      }
+                      sizes="(max-width: 640px) 90vw, 300px"
+                      width={640}
+                      height={640}
                       alt={member.avatarAlt[language]}
-                      loading="eager"
+                      loading={isHeroLcp || slideIdx === activeIndex ? 'eager' : 'lazy'}
+                      fetchPriority={isHeroLcp ? 'high' : 'auto'}
+                      decoding={isHeroLcp ? 'sync' : 'async'}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)] sm:[mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
                     />
@@ -248,7 +248,7 @@ export function HeroSlider({
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
+                    <div className="mt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-2 border-t border-white/10 pt-3.5">
                       <div className="shrink-0">
                         <p
                           dir="ltr"
@@ -261,7 +261,7 @@ export function HeroSlider({
                         </p>
                       </div>
 
-                      <span className="min-w-0 truncate text-end text-xs text-neutral-400">
+                      <span className="text-end text-[11px] leading-snug text-neutral-400">
                         {member.focusArea[language]}
                       </span>
                     </div>
@@ -273,7 +273,7 @@ export function HeroSlider({
         </Swiper>
       </div>
 
-      {/* Quartet Selector Strip: Displays all 4 PRISM4 specialists */}
+      {/* Quartet Selector Strip: Lightweight 192px WebP Thumbnails (~2.5KB each) */}
       <div className="mt-3.5 grid grid-cols-4 gap-2 sm:gap-2.5">
         {slides.map((slide, index) => {
           const member = members.find((m) => m.id === slide.memberId) ?? members[index];
@@ -297,9 +297,12 @@ export function HeroSlider({
             >
               <div className="relative h-14 sm:h-16 w-full overflow-hidden rounded-lg bg-[#0B0B0B]">
                 <img
-                  src={member.avatarUrl}
+                  src={member.avatarThumbUrl ?? member.avatarUrl}
+                  width={192}
+                  height={192}
                   alt={memberName}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className={cn(
                     'h-full w-full object-cover object-top transition-transform duration-200',

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { TEAM_MEMBERS } from '../../../shared/data/team';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { scrollToSection } from '../../../shared/utils/scroll';
@@ -43,7 +43,7 @@ export function StoryModal({ open, onClose }: StoryModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -58,7 +58,7 @@ export function StoryModal({ open, onClose }: StoryModalProps) {
             }
           }}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -98,7 +98,10 @@ export function StoryModal({ open, onClose }: StoryModalProps) {
                   className="flex items-center gap-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5"
                 >
                   <img
-                    src={member.avatarUrl}
+                    src={member.avatarThumbUrl ?? member.avatarUrl}
+                    width={192}
+                    height={192}
+                    decoding="async"
                     alt={member.avatarAlt[language]}
                     referrerPolicy="no-referrer"
                     className="h-12 w-12 shrink-0 rounded-lg object-cover object-top"
@@ -136,8 +139,8 @@ export function StoryModal({ open, onClose }: StoryModalProps) {
                 <ArrowIcon size={15} aria-hidden="true" />
               </Button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

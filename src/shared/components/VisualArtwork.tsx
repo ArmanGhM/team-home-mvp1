@@ -6,6 +6,7 @@ interface ProjectVisualProps {
   kind: ProjectVisualKind;
   title: string;
   imageUrl?: string;
+  imageThumbUrl?: string;
   imageAlt: string;
   className?: string;
 }
@@ -14,6 +15,7 @@ export function ProjectVisual({
   kind,
   title,
   imageUrl,
+  imageThumbUrl,
   imageAlt,
   className,
 }: ProjectVisualProps) {
@@ -24,8 +26,13 @@ export function ProjectVisual({
       <div className={cn('relative overflow-hidden bg-[#0E0E0E]', className)}>
         <img
           src={imageUrl}
+          srcSet={imageThumbUrl ? `${imageThumbUrl} 480w, ${imageUrl} 840w` : undefined}
+          sizes="(max-width: 768px) 92vw, 55vw"
+          width={840}
+          height={627}
           alt={imageAlt}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -134,6 +141,7 @@ interface ArticleVisualProps {
   kind: ArticleVisualKind;
   title: string;
   imageUrl?: string;
+  imageThumbUrl?: string;
   imageAlt: string;
   className?: string;
 }
@@ -141,6 +149,7 @@ interface ArticleVisualProps {
 export function ArticleVisual({
   kind,
   imageUrl,
+  imageThumbUrl,
   imageAlt,
   className,
 }: ArticleVisualProps) {
@@ -151,8 +160,13 @@ export function ArticleVisual({
       <div className={cn('relative overflow-hidden bg-[#0E0E0E]', className)}>
         <img
           src={imageUrl}
+          srcSet={imageThumbUrl ? `${imageThumbUrl} 480w, ${imageUrl} 840w` : undefined}
+          sizes="(max-width: 768px) 92vw, 31vw"
+          width={840}
+          height={627}
           alt={imageAlt}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"

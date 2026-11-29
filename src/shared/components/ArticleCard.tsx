@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../hooks/useLanguage';
 import type { Article } from '../types';
 import { cn } from '../utils/cn';
@@ -18,7 +18,7 @@ export function ArticleCard({ article, onRead, className }: ArticleCardProps) {
   const title = article.title[language];
 
   return (
-    <motion.article
+    <m.article
       whileHover={prefersReduced ? undefined : { y: -6 }}
       transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
@@ -31,6 +31,7 @@ export function ArticleCard({ article, onRead, className }: ArticleCardProps) {
           kind={article.visualKind}
           title={title}
           imageUrl={article.imageUrl}
+          imageThumbUrl={article.imageThumbUrl}
           imageAlt={article.imageAlt[language]}
           className="aspect-[16/10] w-full"
         />
@@ -92,6 +93,6 @@ export function ArticleCard({ article, onRead, className }: ArticleCardProps) {
           </button>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }

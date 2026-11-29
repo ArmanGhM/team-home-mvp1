@@ -24,17 +24,17 @@ export const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function resolveInitialLanguage(): Language {
   if (typeof window === 'undefined') {
-    return 'en';
+    return 'fa';
   }
   try {
     const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored === 'fa' || stored === 'en') {
+    if (stored === 'en' || stored === 'fa') {
       return stored;
     }
   } catch {
     // Ignore storage read failures
   }
-  return 'en';
+  return 'fa';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -53,6 +53,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (descEl) {
       descEl.setAttribute('content', metaCopy.description);
     }
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) {
+      ogTitleEl.setAttribute('content', metaCopy.title);
+    }
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) {
+      ogDescEl.setAttribute('content', metaCopy.description);
+    }
 
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, language);
@@ -66,7 +74,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => (prev === 'en' ? 'fa' : 'en'));
+    setLanguageState((prev) => (prev === 'fa' ? 'en' : 'fa'));
   }, []);
 
   const value = useMemo<LanguageContextValue>(

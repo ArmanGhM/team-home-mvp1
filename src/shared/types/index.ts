@@ -24,6 +24,7 @@ export interface Member {
   specialty: LocalizedText;
   shortBio: LocalizedText;
   avatarUrl: string;
+  avatarThumbUrl?: string;
   avatarAlt: LocalizedText;
   accentColor: string;
   accentGradient: string;
@@ -43,6 +44,7 @@ export interface Project {
   year: string;
   category: LocalizedText;
   imageUrl?: string;
+  imageThumbUrl?: string;
   imageAlt: LocalizedText;
   visualKind: ProjectVisualKind;
   featured: boolean;
@@ -64,6 +66,7 @@ export interface Article {
   authorRole: LocalizedText;
   excerpt: LocalizedText;
   imageUrl?: string;
+  imageThumbUrl?: string;
   imageAlt: LocalizedText;
   visualKind: ArticleVisualKind;
 }

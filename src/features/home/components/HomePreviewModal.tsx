@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Github, Linkedin, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import type { Article, Member, Project } from '../../../shared/types';
 import { Button } from '../../../shared/components/Button';
@@ -53,7 +53,7 @@ export function HomePreviewModal({ item, onClose }: HomePreviewModalProps) {
   return (
     <AnimatePresence>
       {item && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -68,7 +68,7 @@ export function HomePreviewModal({ item, onClose }: HomePreviewModalProps) {
             }
           }}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -79,7 +79,10 @@ export function HomePreviewModal({ item, onClose }: HomePreviewModalProps) {
               {item.kind === 'member' && (
                 <div className="flex items-center gap-4 min-w-0">
                   <img
-                    src={item.data.avatarUrl}
+                    src={item.data.avatarThumbUrl ?? item.data.avatarUrl}
+                    width={192}
+                    height={192}
+                    decoding="async"
                     alt={item.data.avatarAlt[language]}
                     referrerPolicy="no-referrer"
                     className="h-14 w-14 shrink-0 rounded-xl object-cover object-top border border-[var(--border-subtle)]"
@@ -254,8 +257,8 @@ export function HomePreviewModal({ item, onClose }: HomePreviewModalProps) {
                 </div>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

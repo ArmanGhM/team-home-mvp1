@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import { gsap } from 'gsap';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import type { ContactFormErrors, ContactFormValues } from '../../../shared/types';
 import { hasContactErrors, validateContactForm } from '../../../shared/utils/validation';
@@ -27,34 +26,9 @@ export function ContactSection() {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submittedName, setSubmittedName] = useState<string | null>(null);
-  const sectionScopeRef = useRef<HTMLDivElement | null>(null);
   const { language, isRtl, t } = useLanguage();
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
-
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || !sectionScopeRef.current) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.to('.contact-float-slow', {
-        y: -12,
-        duration: 5.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: 0.9,
-      });
-    }, sectionScopeRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,7 +48,7 @@ export function ContactSection() {
 
   return (
     <Section id="contact" tone="secondary" ariaLabelledBy="contact-heading">
-      <div ref={sectionScopeRef} className="relative">
+      <div className="relative">
         {/* Huge Blurred Orange Radial Glow Behind CTA */}
         <div
           aria-hidden="true"
@@ -96,7 +70,7 @@ export function ContactSection() {
         {/* Abstract 3D Translucent Prism Silhouette */}
         <div
           aria-hidden="true"
-          className="contact-float-slow pointer-events-none absolute -bottom-12 left-1/2 -translate-x-1/2 hidden lg:block h-72 w-72 clip-prism-triangle border border-[#FF6A00]/25 bg-gradient-to-b from-[#FF6A00]/12 via-[#FF8A1F]/5 to-transparent backdrop-blur-sm opacity-65"
+          className="anim-float-slow pointer-events-none absolute -bottom-12 left-1/2 -translate-x-1/2 hidden lg:block h-72 w-72 clip-prism-triangle border border-[#FF6A00]/25 bg-gradient-to-b from-[#FF6A00]/12 via-[#FF8A1F]/5 to-transparent backdrop-blur-sm opacity-65"
         />
 
         {/* Thin Curved Orange Light Lines & Wireframe */}
@@ -130,11 +104,11 @@ export function ContactSection() {
         {/* Subtle Floating Accent Particles */}
         <div
           aria-hidden="true"
-          className="contact-float-slow pointer-events-none absolute top-12 start-[42%] hidden h-2.5 w-2.5 rounded-full bg-[#FFB347]/70 blur-[0.5px] lg:block"
+          className="anim-float-slow pointer-events-none absolute top-12 start-[42%] hidden h-2.5 w-2.5 rounded-full bg-[#FFB347]/70 blur-[0.5px] lg:block"
         />
         <div
           aria-hidden="true"
-          className="contact-float-slow pointer-events-none absolute bottom-16 start-[34%] hidden h-3 w-3 clip-prism-diamond bg-[#FF6A00]/55 lg:block"
+          className="anim-float-reverse pointer-events-none absolute bottom-16 start-[34%] hidden h-3 w-3 clip-prism-diamond bg-[#FF6A00]/55 lg:block"
         />
 
         <Container className="relative z-10">

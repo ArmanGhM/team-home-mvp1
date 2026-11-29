@@ -1,4 +1,6 @@
 import type { Project } from '../types';
+import workspaceMd from '../../assets/images/studio_workspace_dark_1795910108611-md.webp';
+import workspaceSm from '../../assets/images/studio_workspace_dark_1795910108611-sm.webp';
 
 export const PROJECTS_DATA: readonly Project[] = [
   {
@@ -19,7 +21,8 @@ export const PROJECTS_DATA: readonly Project[] = [
       en: 'Publishing Platform',
       fa: 'پلتفرم انتشار',
     },
-    imageUrl: '/src/assets/images/studio_workspace_dark_1795910108611.jpg',
+    imageUrl: workspaceMd,
+    imageThumbUrl: workspaceSm,
     imageAlt: {
       en: 'TechSphere editorial publishing platform interface in studio setting',
       fa: 'پیش‌نمایش پلتفرم TechSphere در فضای استودیو',

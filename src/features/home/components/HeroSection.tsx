@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,7 +19,10 @@ import { Button } from '../../../shared/components/Button';
 import { Container } from '../../../shared/components/Container';
 import { HeroBackdrop } from './HeroBackdrop';
 import { HeroSlider } from './HeroSlider';
-import { StoryModal } from './StoryModal';
+
+const StoryModal = lazy(() =>
+  import('./StoryModal').then((m) => ({ default: m.StoryModal })),
+);
 
 export function HeroSection() {
   const [storyOpen, setStoryOpen] = useState(false);
@@ -37,6 +40,7 @@ export function HeroSection() {
   const activeSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0];
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
+  // Non-blocking GPU transform entrance (never hides Hero text at opacity: 0 on first paint)
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -49,31 +53,20 @@ export function HeroSection() {
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-entrance', {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
+        y: 12,
+        duration: 0.45,
+        stagger: 0.05,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
       });
 
       gsap.from('.hero-slider-stage', {
-        y: 28,
-        scale: 0.98,
-        opacity: 0,
-        duration: 0.85,
-        delay: 0.14,
+        y: 14,
+        scale: 0.99,
+        duration: 0.55,
+        delay: 0.06,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-
-      gsap.from('.hero-stats-panel', {
-        y: 20,
-        opacity: 0,
-        duration: 0.72,
-        delay: 0.34,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
       });
     }, sectionRef);
 
@@ -147,7 +140,7 @@ export function HeroSection() {
 
       <Container className="relative z-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Editorial Headline & Magnetic Primary CTA */}
+          {/* Left/Start Column: Editorial Headline & Magnetic Primary CTA */}
           <div className="lg:col-span-6">
             <div className="hero-entrance">
               <Badge>{t.hero.badge}</Badge>
@@ -155,10 +148,10 @@ export function HeroSection() {
 
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-[clamp(2.55rem,4.9vw,4.35rem)] font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.08] text-balance"
+              className="mt-6 font-display text-[clamp(2.45rem,4.9vw,4.35rem)] font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-balance"
             >
               {language === 'fa' && t.hero.headlinePersianFull ? (
-                <span className="hero-entrance block leading-[1.22]">
+                <span className="hero-entrance block leading-[1.28]">
                   {t.hero.headlinePersianFull.prefix}
                   <span className="text-gradient-orange text-gradient-orange-glow">
                     {t.hero.headlinePersianFull.highlight}
@@ -180,12 +173,13 @@ export function HeroSection() {
               {t.hero.subtitle}
             </p>
 
-            <div className="hero-entrance mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="hero-entrance mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <div
                 ref={magneticCta.ref}
                 style={magneticCta.style}
                 onMouseMove={magneticCta.onMouseMove}
                 onMouseLeave={magneticCta.onMouseLeave}
+                className="w-full sm:w-auto"
               >
                 <Button
                   href="#projects"
@@ -195,7 +189,7 @@ export function HeroSection() {
                   }}
                   size="lg"
                   variant="primary"
-                  className="px-5 sm:px-6"
+                  className="w-full sm:w-auto px-5 sm:px-6"
                 >
                   <span>{t.hero.exploreWork}</span>
                   <ArrowIcon size={17} aria-hidden="true" />
@@ -207,7 +201,7 @@ export function HeroSection() {
                 size="lg"
                 variant="ghost"
                 onClick={() => setStoryOpen(true)}
-                className="px-4 sm:px-6 glass-surface hover:border-[#FF6A00]/55"
+                className="w-full sm:w-auto px-4 sm:px-6 glass-surface hover:border-[#FF6A00]/55"
               >
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FF6A00]/18 text-[#FF8A1F]">
                   <Play size={12} fill="currentColor" aria-hidden="true" />
@@ -217,7 +211,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Swiper 4-Member Hero Slider floating above 3D Glass Prism */}
+          {/* Right/End Column: Swiper 4-Member Hero Slider floating above 3D Glass Prism */}
           <div className="hero-slider-stage lg:col-span-6">
             <HeroSlider
               slides={HERO_SLIDES}
@@ -232,7 +226,7 @@ export function HeroSection() {
 
         {/* Futuristic Glass Capsule Hero Stats with Animated Gradient Border */}
         <div className="hero-stats-panel mt-12 p-[1px] rounded-2xl prism-capsule-border shadow-[var(--shadow-elevated)]">
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 rounded-[15px] bg-[var(--bg-surface)]/90 dark:bg-[#090909]/88 p-3.5 sm:p-4 backdrop-blur-[20px]">
+          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 rounded-[15px] bg-[var(--bg-surface)]/90 dark:bg-[#090909]/88 p-3.5 sm:p-4 backdrop-blur-[16px]">
             {heroStats.map((stat) => {
               const Icon = stat.icon;
               return (
@@ -265,7 +259,11 @@ export function HeroSection() {
         </div>
       </Container>
 
-      <StoryModal open={storyOpen} onClose={() => setStoryOpen(false)} />
+      {storyOpen && (
+        <Suspense fallback={null}>
+          <StoryModal open={storyOpen} onClose={() => setStoryOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -1,58 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-
 interface HeroBackdropProps {
   cursorPos: { x: number; y: number; active: boolean };
 }
 
 export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
-  const layerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || !layerRef.current) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.to('.hero-float-slow', {
-        y: -14,
-        rotation: 6,
-        duration: 5.8,
-        stagger: 0.7,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.hero-float-reverse', {
-        y: 12,
-        rotation: -8,
-        duration: 7.4,
-        stagger: 0.9,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.hero-prism-3d', {
-        y: -10,
-        duration: 6.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-    }, layerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div ref={layerRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Layer 1 & 2: Dark Orange Mesh & Large Radial Glow behind Team Showcase */}
       <div className="absolute inset-0 bg-prism-mesh" />
       <div
@@ -89,8 +41,7 @@ export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
       )}
 
       {/* Layer 5: Large 3D Translucent CSS Glass Prism Behind Team Stage */}
-      <div className="hero-prism-3d hidden md:block absolute top-[14%] end-[7%] h-[390px] w-[390px] lg:h-[460px] lg:w-[460px]">
-        {/* Outer Glowing Prism Shell */}
+      <div className="anim-float-slow hidden md:block absolute top-[14%] end-[7%] h-[390px] w-[390px] lg:h-[460px] lg:w-[460px]">
         <div
           className="clip-prism-triangle absolute inset-0 opacity-80"
           style={{
@@ -99,7 +50,6 @@ export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
             transform: 'rotate(-8deg) scale(1.02)',
           }}
         />
-        {/* Inner Specular Glass Prism Core */}
         <div
           className="clip-prism-triangle absolute inset-4 backdrop-blur-md"
           style={{
@@ -108,7 +58,6 @@ export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
             transform: 'rotate(-8deg)',
           }}
         />
-        {/* Secondary Angled Prism Facet for 3D Depth */}
         <div
           className="clip-prism-triangle absolute inset-10 opacity-55"
           style={{
@@ -119,7 +68,7 @@ export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
         />
       </div>
 
-      {/* Layer 7: Thin Curved Orange Light Trails (dual-stroke bloom without SVG filter raster lag) */}
+      {/* Layer 7: Thin Curved Orange Light Trails */}
       <svg
         viewBox="0 0 1440 760"
         fill="none"
@@ -172,23 +121,13 @@ export function HeroBackdrop({ cursorPos }: HeroBackdropProps) {
         />
       </svg>
 
-      {/* Layer 5b: Subtle Floating Geometric Shards, Diamonds & Rings (Hidden on Small Mobile) */}
+      {/* Layer 5b: Subtle Floating Geometric Shards (GPU CSS, desktop only) */}
       <div className="hidden md:block">
-        <div
-          className="hero-float-slow clip-prism-diamond absolute top-[18%] left-[46%] h-7 w-7 border border-[#FFB347]/40 bg-[#FF6A00]/15"
-        />
-        <div
-          className="hero-float-reverse absolute top-[62%] left-[42%] h-9 w-9 rounded-full border border-[#FF6A00]/30"
-        />
-        <div
-          className="hero-float-slow clip-prism-triangle absolute top-[22%] right-[6%] h-6 w-6 bg-gradient-to-br from-[#FFB347]/65 to-[#FF6A00]/20 opacity-80"
-        />
-        <div
-          className="hero-float-reverse absolute bottom-[22%] right-[8%] h-3 w-3 rounded-full bg-[#FFB347]/70 shadow-[0_0_16px_rgba(255,179,71,0.8)]"
-        />
-        <div
-          className="hero-float-slow clip-prism-diamond absolute top-[44%] left-[5%] h-4 w-4 bg-[#FF6A00]/35"
-        />
+        <div className="anim-float-slow clip-prism-diamond absolute top-[18%] left-[46%] h-7 w-7 border border-[#FFB347]/40 bg-[#FF6A00]/15" />
+        <div className="anim-float-reverse absolute top-[62%] left-[42%] h-9 w-9 rounded-full border border-[#FF6A00]/30" />
+        <div className="anim-float-slow clip-prism-triangle absolute top-[22%] right-[6%] h-6 w-6 bg-gradient-to-br from-[#FFB347]/65 to-[#FF6A00]/20 opacity-80" />
+        <div className="anim-float-reverse absolute bottom-[22%] right-[8%] h-3 w-3 rounded-full bg-[#FFB347]/70 shadow-[0_0_16px_rgba(255,179,71,0.8)]" />
+        <div className="anim-float-slow clip-prism-diamond absolute top-[44%] left-[5%] h-4 w-4 bg-[#FF6A00]/35" />
       </div>
 
       {/* Layer 8: Subtle Film Grain / Noise */}

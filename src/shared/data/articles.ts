@@ -1,4 +1,6 @@
 import type { Article } from '../types';
+import workspaceMd from '../../assets/images/studio_workspace_dark_1795910108611-md.webp';
+import workspaceSm from '../../assets/images/studio_workspace_dark_1795910108611-sm.webp';
 
 export const ARTICLES_DATA: readonly Article[] = [
   {
@@ -33,7 +35,8 @@ export const ARTICLES_DATA: readonly Article[] = [
       en: 'How feature-based folders, strict TypeScript boundaries, and shared primitives keep multi-team codebases clean.',
       fa: 'چگونه معماری مبتنی بر فیچر، مرزهای دقیق TypeScript و کامپوننت‌های اشتراکی کدبیس‌های تیمی را تمیز نگه می‌دارند.',
     },
-    imageUrl: '/src/assets/images/studio_workspace_dark_1795910108611.jpg',
+    imageUrl: workspaceMd,
+    imageThumbUrl: workspaceSm,
     imageAlt: {
       en: 'Laptop workspace for scalable React engineering article',
       fa: 'فضای کاری لپ‌تاپ برای مقاله معماری React',
