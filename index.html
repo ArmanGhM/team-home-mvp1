@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRISM4 — Digital Product Studio</title>
+    <meta
+      name="description"
+      content="PRISM4 Digital Product Studio — A collaborative team of developers, designers, and problem solvers building modern web experiences."
+    />
+    <meta property="og:title" content="PRISM4 — Digital Product Studio" />
+    <meta
+      property="og:description"
+      content="A passionate team of developers, designers, and problem solvers building innovative web solutions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var themeKey = 'prism4-theme';
+          var storedTheme = window.localStorage.getItem(themeKey);
+          var theme = storedTheme === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+
+          var langKey = 'prism4-lang';
+          var storedLang = window.localStorage.getItem(langKey);
+          var lang = storedLang === 'fa' ? 'fa' : 'en';
+          root.lang = lang;
+          root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#FF6A00]/25 selection:text-[#FF9D2E]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

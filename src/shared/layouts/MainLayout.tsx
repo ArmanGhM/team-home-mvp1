@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react';
+import { useLanguage } from '../hooks/useLanguage';
+import { useLenisScroll } from '../hooks/useLenisScroll';
+import { Footer } from './Footer';
+import { Navbar } from './Navbar';
+
+interface MainLayoutProps {
+  children: ReactNode;
+}
+
+export function MainLayout({ children }: MainLayoutProps) {
+  const { t } = useLanguage();
+  useLenisScroll();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#FF6A00] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0A0A0A]"
+      >
+        {t.skipToContent}
+      </a>
+      <Navbar />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <Footer />
+    </div>
+  );
+}
