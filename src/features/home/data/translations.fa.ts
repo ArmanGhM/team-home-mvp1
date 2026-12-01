@@ -1,0 +1,168 @@
+import type { TranslationSchema } from './translations';
+
+export const faTranslations: TranslationSchema = {
+  meta: {
+    title: 'PRISM4 — استودیو محصولات دیجیتال',
+    description:
+      'استودیو محصولات دیجیتال PRISM4 — تیمی از توسعه‌دهندگان، طراحان و حل‌کنندگان مسئله برای ساخت تجربه‌های وب مدرن.',
+  },
+  skipToContent: 'پرش به محتوای اصلی',
+  nav: {
+    home: 'خانه',
+    about: 'درباره ما',
+    team: 'تیم',
+    projects: 'پروژه‌ها',
+    blog: 'وبلاگ',
+    contact: 'تماس با ما',
+    joinTeam: 'به تیم ما بپیوندید',
+    openMenu: 'باز کردن منوی ناوبری',
+    closeMenu: 'بستن منوی ناوبری',
+    switchToLight: 'تغییر به حالت روشن',
+    switchToDark: 'تغییر به حالت تاریک',
+    switchLanguage: 'تغییر زبان به انگلیسی',
+  },
+  sections: {
+    home: 'خانه',
+    about: 'درباره ما',
+    team: 'تیم',
+    projects: 'پروژه‌ها',
+    blog: 'وبلاگ',
+    contact: 'تماس',
+  },
+  hero: {
+    badge: 'به PRISM4 خوش آمدید',
+    headlineLine1: 'ما تجربه‌های دیجیتال را',
+    headlineLine2: 'با کیفیت و سرعت',
+    headlineHighlightStatic: 'به جلو می‌بریم.',
+    headlinePersianFull: {
+      prefix: 'ما تجربه‌های دیجیتال را ',
+      highlight: 'به جلو',
+      suffix: ' می‌بریم.',
+    },
+    subtitle:
+      'تیمی پرشور از توسعه‌دهندگان و طراحان که در حال ساخت راه‌حل‌های نوآورانه و دقیق وب هستند.',
+    exploreWork: 'مشاهده پروژه‌ها',
+    watchStory: 'تماشای داستان ما',
+    stats: {
+      membersValue: '۴',
+      membersLabel: 'عضو تیم',
+      projectsValue: '۱۲+',
+      projectsLabel: 'پروژه',
+      dreamsValue: '∞',
+      dreamsLabel: 'رویاهای بزرگ',
+      goalValue: '۱ هدف',
+      goalLabel: 'وب بهتر',
+    },
+    slider: {
+      regionLabel: 'اسلایدر معرفی اعضای تیم PRISM4',
+      prevSlide: 'اسلاید قبلی',
+      nextSlide: 'اسلاید بعدی',
+      pauseAutoplay: 'توقف پخش خودکار اسلایدر',
+      resumeAutoplay: 'ادامه پخش خودکار اسلایدر',
+      autoLabel: 'خودکار',
+      pausedLabel: 'متوقف',
+      paginationLabel: 'صفحه‌بندی اسلایدر',
+    },
+  },
+  storyModal: {
+    title: 'چهار متخصص. یک چشم‌انداز مشترک.',
+    description:
+      'PRISM4 به‌عنوان یک جمع چهارنفره مهندسی و طراحی محصول شکل گرفت؛ با این باور که نرم‌افزارهای وب مدرن باید در هر پیکسل و معماری کد، سریع، شفاف و قابل اتکا باشند.',
+    closeLabel: 'بستن داستان استودیو',
+    closeButton: 'بستن',
+    exploreProjects: 'مشاهده پروژه‌ها',
+  },
+  about: {
+    kicker: 'درباره PRISM4',
+    titlePart1: 'تیمی با ',
+    titleHighlight1: 'انگیزه',
+    titlePart2: ' و ',
+    titleHighlight2: 'خلاقیت',
+    description:
+      'PRISM4 تیمی از توسعه‌دهندگان و طراحان است که با هم یاد می‌گیرند، مسائل پیچیده را حل می‌کنند و تجربه‌های دیجیتال مدرن می‌سازند.',
+    learnMore: 'آشنایی با اعضای تیم',
+    sculptureCaptionLabel: 'اصل استودیو',
+    sculptureCaptionText: 'شفافیت از طریق ساختار و دقت.',
+    pillars: {
+      innovative: {
+        title: 'راه‌حل‌های نوآورانه',
+        description:
+          'معماری تمیز با React و TypeScript مدرن، مهندسی‌شده برای سرعت و پایداری واقعی.',
+      },
+      collaborative: {
+        title: 'تیم همکاری‌محور',
+        description:
+          'طراحی، فرانت‌اند، بک‌اند و دواپس از روز نخست در کنار هم حرکت می‌کنند.',
+      },
+      growth: {
+        title: 'رشد مداوم',
+        description:
+          'تحویل مرحله‌به‌مرحله، تست خودکار و ارتقای مستمر کیفیت در هر اسپرینت.',
+      },
+    },
+  },
+  team: {
+    kicker: 'با تیم ما آشنا شوید',
+    titlePart1: 'تیمی توانمند از ',
+    titleHighlight1: 'توسعه‌دهندگان',
+    titleConnector: ' و ',
+    titleHighlight2: 'طراحان',
+    collaborateCta: 'شروع همکاری با تیم',
+    detailsAriaPrefix: 'مشاهده جزئیات',
+    modalFocusLabel: 'حوزه تخصصی',
+    closeModal: 'بستن پروفایل',
+    contactMemberCta: 'تماس با ما',
+  },
+  projects: {
+    kicker: 'پروژه‌های منتخب',
+    titlePart1: 'کشف پروژه‌های ',
+    titleHighlight: 'نوآورانه',
+    titlePart2: ' ما.',
+    viewAll: 'مشاهده همه پروژه‌ها',
+    showFeatured: 'نمایش آثار منتخب',
+    stackLabel: 'فناوری‌های استفاده‌شده',
+    repoLabel: 'مشاهده مخزن کد',
+    closeModal: 'بستن پیش‌نمایش پروژه',
+  },
+  blog: {
+    kicker: 'آخرین مقاله‌ها',
+    title: 'بینش‌ها، نکات و داستان‌هایی از مسیر ما.',
+    viewAll: 'مشاهده همه مقاله‌ها',
+    showLess: 'نمایش ۳ مقاله اخیر',
+    byPrefix: 'نویسنده:',
+    readMore: 'خواندن بیشتر',
+    closeModal: 'بستن مقاله',
+  },
+  contact: {
+    kicker: 'ارتباط با ما',
+    titlePart1: 'بیایید با هم ',
+    titleHighlight: 'چیز بزرگی بسازیم.',
+    subtitle: 'سوالی دارید یا قصد همکاری دارید؟ خوشحال می‌شویم از شما بشنویم.',
+    location: 'تهران، ایران · آماده همکاری ریموت',
+    form: {
+      nameLabel: 'نام',
+      namePlaceholder: 'نام شما',
+      emailLabel: 'ایمیل',
+      emailPlaceholder: 'ایمیل شما',
+      messageLabel: 'پیام',
+      messagePlaceholder: 'پیام شما',
+      responseHint: 'پاسخ‌گویی معمولاً در کمتر از یک روز کاری.',
+      submit: 'ارسال پیام',
+      successTitlePrefix: 'پیام شما دریافت شد،',
+      successBody:
+        'از تماس شما با PRISM4 سپاسگزاریم. تیم ما پیام شما را بررسی کرده و به ایمیل ثبت‌شده پاسخ می‌دهد.',
+      sendAnother: 'ارسال پیام دیگر',
+      errors: {
+        name: 'لطفاً نام خود را وارد کنید (حداقل ۲ کاراکتر).',
+        emailRequired: 'لطفاً نشانی ایمیل خود را وارد کنید.',
+        emailInvalid: 'لطفاً یک نشانی ایمیل معتبر وارد کنید.',
+        message: 'لطفاً پیام کوتاهی بنویسید (حداقل ۱۰ کاراکتر).',
+      },
+    },
+  },
+  footer: {
+    tagline: 'با هم، بیشتر می‌سازیم.',
+    copyright: '© ۱۴۰۵ PRISM4. تمامی حقوق محفوظ است.',
+    backToTop: 'بازگشت به بالا',
+  },
+};

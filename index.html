@@ -15,11 +15,16 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://prism4.dev/" />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      href="/images/hero-sara-480.webp"
+      imagesrcset="/images/hero-sara-480.webp 480w, /images/hero-sara-640.webp 640w"
+      imagesizes="(max-width: 640px) 90vw, 300px"
     />
     <script>
       (function () {
@@ -41,6 +46,17 @@
           var lang = storedLang === 'en' ? 'en' : 'fa';
           root.lang = lang;
           root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+          var fontLink = document.createElement('link');
+          fontLink.rel = 'preload';
+          fontLink.as = 'font';
+          fontLink.type = 'font/woff2';
+          fontLink.crossOrigin = 'anonymous';
+          fontLink.href =
+            lang === 'fa'
+              ? '/fonts/vazirmatn/vazirmatn-arabic.woff2'
+              : '/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2';
+          document.head.appendChild(fontLink);
         } catch (e) {}
       })();
     </script>

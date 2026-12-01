@@ -1,0 +1,163 @@
+import type { TranslationSchema } from './translations';
+
+export const enTranslations: TranslationSchema = {
+  meta: {
+    title: 'PRISM4 — Digital Product Studio',
+    description:
+      'PRISM4 Digital Product Studio — A collaborative team of developers, designers, and problem solvers building modern web experiences.',
+  },
+  skipToContent: 'Skip to main content',
+  nav: {
+    home: 'Home',
+    about: 'About',
+    team: 'Team',
+    projects: 'Projects',
+    blog: 'Blog',
+    contact: 'Contact',
+    joinTeam: 'Join Our Team',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
+    switchLanguage: 'Switch language to Persian',
+  },
+  sections: {
+    home: 'Home',
+    about: 'About',
+    team: 'Team',
+    projects: 'Projects',
+    blog: 'Blog',
+    contact: 'Contact',
+  },
+  hero: {
+    badge: 'Welcome to PRISM4',
+    headlineLine1: 'We build digital',
+    headlineLine2: 'experiences that',
+    headlineHighlightStatic: 'move forward.',
+    subtitle:
+      'A passionate team of developers, designers, and problem solvers, building innovative web solutions.',
+    exploreWork: 'Explore Our Work',
+    watchStory: 'Watch Our Story',
+    stats: {
+      membersValue: '4',
+      membersLabel: 'Team Members',
+      projectsValue: '12+',
+      projectsLabel: 'Projects',
+      dreamsValue: '∞',
+      dreamsLabel: 'Big Dreams',
+      goalValue: '1 Goal',
+      goalLabel: 'A Better Web',
+    },
+    slider: {
+      regionLabel: 'PRISM4 team showcase slider',
+      prevSlide: 'Previous slide',
+      nextSlide: 'Next slide',
+      pauseAutoplay: 'Pause slide autoplay',
+      resumeAutoplay: 'Resume slide autoplay',
+      autoLabel: 'Auto',
+      pausedLabel: 'Paused',
+      paginationLabel: 'Slide pagination',
+    },
+  },
+  storyModal: {
+    title: 'Four specialists. One studio vision.',
+    description:
+      'PRISM4 started as a four-person engineering and product design collective with a shared principle: modern web software should feel crisp, reliable, and intentional down to every pixel and API boundary.',
+    closeLabel: 'Close studio story',
+    closeButton: 'Close',
+    exploreProjects: 'Explore Projects',
+  },
+  about: {
+    kicker: 'About PRISM4',
+    titlePart1: 'A team driven by ',
+    titleHighlight1: 'curiosity',
+    titlePart2: ' and ',
+    titleHighlight2: 'creativity',
+    description:
+      'PRISM4 is a team of developers and designers building modern digital experiences, learning together and solving complex problems.',
+    learnMore: 'Meet Our Specialists',
+    sculptureCaptionLabel: 'Studio Principle',
+    sculptureCaptionText: 'Clarity through structure and craft.',
+    pillars: {
+      innovative: {
+        title: 'Innovative Solutions',
+        description:
+          'Modern React, TypeScript, and clean system architecture engineered for real speed.',
+      },
+      collaborative: {
+        title: 'Collaborative Team',
+        description:
+          'Design, frontend, backend, and DevOps working together from day one.',
+      },
+      growth: {
+        title: 'Continuous Growth',
+        description:
+          'Iterative shipping, automated testing, and measurable quality in every sprint.',
+      },
+    },
+  },
+  team: {
+    kicker: 'Meet Our Team',
+    titlePart1: 'A talented team of ',
+    titleHighlight1: 'developers',
+    titleConnector: ' & ',
+    titleHighlight2: 'designers',
+    collaborateCta: 'Start a Project',
+    detailsAriaPrefix: 'View details for',
+    modalFocusLabel: 'Core Discipline',
+    closeModal: 'Close profile',
+    contactMemberCta: 'Connect With Us',
+  },
+  projects: {
+    kicker: 'Featured Projects',
+    titlePart1: 'Explore our ',
+    titleHighlight: 'innovative',
+    titlePart2: ' projects.',
+    viewAll: 'View All Projects',
+    showFeatured: 'Show Featured Only',
+    stackLabel: 'Technology Stack',
+    repoLabel: 'View Repository',
+    closeModal: 'Close project preview',
+  },
+  blog: {
+    kicker: 'Latest Articles',
+    title: 'Insights, tips and stories from our journey.',
+    viewAll: 'View All Articles',
+    showLess: 'Show Latest 3',
+    byPrefix: 'By',
+    readMore: 'Read More',
+    closeModal: 'Close article preview',
+  },
+  contact: {
+    kicker: "Let's Connect",
+    titlePart1: "Let's build something ",
+    titleHighlight: 'great together.',
+    subtitle: "Have a question or want to collaborate? We'd love to hear from you.",
+    location: 'Tehran, Iran · Remote Friendly',
+    form: {
+      nameLabel: 'Name',
+      namePlaceholder: 'Your Name',
+      emailLabel: 'Email',
+      emailPlaceholder: 'Your Email',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Your Message',
+      responseHint: 'Typical response within one business day.',
+      submit: 'Send Message',
+      successTitlePrefix: 'Message received,',
+      successBody:
+        'Thank you for reaching out to PRISM4. Our team will review your note and reply at the email address you provided.',
+      sendAnother: 'Send Another Message',
+      errors: {
+        name: 'Please enter your name (at least 2 characters).',
+        emailRequired: 'Please enter your email address.',
+        emailInvalid: 'Please enter a valid email address.',
+        message: 'Please share a brief message (at least 10 characters).',
+      },
+    },
+  },
+  footer: {
+    tagline: 'Together, we build more.',
+    copyright: '© 2026 PRISM4. All rights reserved.',
+    backToTop: 'Back to top',
+  },
+};

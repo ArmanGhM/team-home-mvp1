@@ -1,0 +1,162 @@
+@keyframes prism-capsule-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.prism-capsule-border {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 106, 0, 0.14),
+    rgba(255, 179, 71, 0.45),
+    rgba(255, 106, 0, 0.12),
+    rgba(255, 179, 71, 0.38)
+  );
+  background-size: 220% 220%;
+  animation: prism-capsule-sheen 9s ease infinite;
+}
+
+@keyframes prism-float-y {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes prism-float-y-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes prism-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-float-slow {
+  animation: prism-float-y 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-float-reverse {
+  animation: prism-float-y-reverse 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-orbit-slow {
+  transform-origin: center;
+  animation: prism-orbit-spin 34s linear infinite;
+  will-change: transform;
+}
+
+@media (pointer: coarse) {
+  .anim-float-slow,
+  .anim-float-reverse,
+  .anim-orbit-slow,
+  .prism-capsule-border {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+@keyframes prism-hero-rise {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-entrance {
+  animation: prism-hero-rise 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-slider-stage {
+  animation: prism-hero-rise 0.56s cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.prism-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.prism-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes prism-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes prism-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.anim-modal-fade {
+  animation: prism-modal-fade-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-modal-panel {
+  animation: prism-modal-panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .prism-capsule-border,
+  .anim-float-slow,
+  .anim-float-reverse,
+  .anim-orbit-slow,
+  .hero-entrance,
+  .hero-slider-stage,
+  .anim-modal-fade,
+  .anim-modal-panel {
+    animation: none !important;
+  }
+
+  .prism-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

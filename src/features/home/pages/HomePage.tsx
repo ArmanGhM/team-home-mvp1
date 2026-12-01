@@ -1,39 +1,61 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
-import { HeroSection } from '../components/HeroSection';
-import type { HomePreviewItem } from '../components/HomePreviewModal';
-import type { Article, Member, Project } from '../../../shared/types';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { HeroSection } from '../components/hero/HeroSection';
+import { SiteHeader } from '../components/layout/SiteHeader';
+import { useLanguage } from '../hooks/useLanguage';
+import type { Article, HomePreviewItem, Member, Project } from '../types/home.types';
+import { scrollToSection } from '../utils/scroll';
 
-const AboutSection = lazy(() =>
-  import('../components/AboutSection').then((m) => ({ default: m.AboutSection })),
-);
-const TeamPreviewSection = lazy(() =>
-  import('../components/TeamPreviewSection').then((m) => ({ default: m.TeamPreviewSection })),
-);
-const ProjectsPreviewSection = lazy(() =>
-  import('../components/ProjectsPreviewSection').then((m) => ({ default: m.ProjectsPreviewSection })),
-);
-const BlogPreviewSection = lazy(() =>
-  import('../components/BlogPreviewSection').then((m) => ({ default: m.BlogPreviewSection })),
-);
-const ContactSection = lazy(() =>
-  import('../components/ContactSection').then((m) => ({ default: m.ContactSection })),
+const HomeBelowFold = lazy(() =>
+  import('../components/sections/HomeBelowFold').then((m) => ({ default: m.HomeBelowFold })),
 );
 const HomePreviewModal = lazy(() =>
-  import('../components/HomePreviewModal').then((m) => ({ default: m.HomePreviewModal })),
+  import('../components/sections/HomePreviewModal').then((m) => ({ default: m.HomePreviewModal })),
 );
 
-function SectionPlaceholder({ id }: { id: string }) {
+function BelowFoldFallback() {
   return (
-    <div
-      id={id}
-      aria-hidden="true"
-      className="min-h-[420px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)]"
-    />
+    <>
+      <div
+        id="about"
+        className="min-h-[540px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)] scroll-mt-16 md:scroll-mt-20"
+      />
+      <div
+        id="team"
+        className="min-h-[560px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)] scroll-mt-16 md:scroll-mt-20"
+      />
+      <div
+        id="projects"
+        className="min-h-[600px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)] scroll-mt-16 md:scroll-mt-20"
+      />
+      <div
+        id="blog"
+        className="min-h-[540px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)] scroll-mt-16 md:scroll-mt-20"
+      />
+      <div
+        id="contact"
+        className="min-h-[580px] border-t border-[var(--border-subtle)] bg-[var(--bg-main)] scroll-mt-16 md:scroll-mt-20"
+      />
+      <div className="min-h-[210px] border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]" />
+    </>
   );
 }
 
 export function HomePage() {
+  const { t } = useLanguage();
   const [previewItem, setPreviewItem] = useState<HomePreviewItem>(null);
+
+  useEffect(() => {
+    const scrollFromHash = () => {
+      const targetId = window.location.hash.replace(/^#/, '');
+      if (targetId) {
+        scrollToSection(targetId);
+      }
+    };
+
+    scrollFromHash();
+    window.addEventListener('hashchange', scrollFromHash);
+    return () => window.removeEventListener('hashchange', scrollFromHash);
+  }, []);
 
   const handleSelectMember = useCallback(
     (member: Member) => setPreviewItem({ kind: 'member', data: member }),
@@ -50,28 +72,33 @@ export function HomePage() {
   const handleCloseModal = useCallback(() => setPreviewItem(null), []);
 
   return (
-    <>
-      <HeroSection />
-      <Suspense fallback={<SectionPlaceholder id="about" />}>
-        <AboutSection />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="team" />}>
-        <TeamPreviewSection onSelectMember={handleSelectMember} />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="projects" />}>
-        <ProjectsPreviewSection onSelectProject={handleSelectProject} />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="blog" />}>
-        <BlogPreviewSection onSelectArticle={handleSelectArticle} />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="contact" />}>
-        <ContactSection />
-      </Suspense>
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[#FF6A00] selection:text-[#0A0A0A]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[60] focus:rounded-full focus:bg-[#FF6A00] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0A0A0A]"
+      >
+        {t.skipToContent}
+      </a>
+
+      <SiteHeader />
+
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <HeroSection />
+
+        <Suspense fallback={<BelowFoldFallback />}>
+          <HomeBelowFold
+            onSelectMember={handleSelectMember}
+            onSelectProject={handleSelectProject}
+            onSelectArticle={handleSelectArticle}
+          />
+        </Suspense>
+      </main>
+
       {previewItem && (
         <Suspense fallback={null}>
           <HomePreviewModal item={previewItem} onClose={handleCloseModal} />
         </Suspense>
       )}
-    </>
+    </div>
   );
 }
